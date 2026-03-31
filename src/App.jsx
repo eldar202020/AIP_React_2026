@@ -1,60 +1,89 @@
 import React from "react";
 
 function App() {
-  function getDigitsSum(num) {
-    return String(Math.abs(num))
-      .split("")
-      .reduce((sum, digit) => sum + Number(digit), 0);
+  const arr = [<li>1</li>, <li>2</li>, <li>3</li>, <li>4</li>, <li>5</li>];
+  let arr_38 = [];
+  for (let i = 1; i < 6; i++) {
+    arr_38.push(<li>{i}</li>);
   }
-  const result = getDigitsSum(123);
-
-  function show1() {
-    alert(1);
-  }
-
-  function show2() {
-    alert(2);
-  }
-  function topalert(nam) {
-    alert(nam);
-  }
-  function func(event) {
-    console.log(event); // объект с событием
-  }
-  function func2(event) {
-    console.log(event.target); // объект с событием
-  }
-  function func(arg1, event, arg2) {
-    console.log(arg1, event, arg2);
-  }
-
+  const arr_39 = ["a", "b", "c", "d", "e"];
+  let res = arr_39.map(function (item) {
+    return <li>{item}</li>;
+  });
+  let res_40 = arr_39.map(function (item, index) {
+    return <li key={index}> {item}</li>;
+  });
+  const users = [
+    { id: 1, name: "user1", surn: "surn1", age: 30 },
+    { id: 2, name: "user2", surn: "surn2", age: 31 },
+    { id: 3, name: "user3", surn: "surn3", age: 32 },
+  ];
+  let user = users.map(function (item, index) {
+    return (
+      <li key={index}>
+        {" "}
+        {item.name} {item.surn} {item.age}
+      </li>
+    );
+  });
+  let user_42 = users.map(function (item) {
+    return (
+      <li key={item.id}>
+        {" "}
+        {item.name} {item.surn} {item.age}
+      </li>
+      
+    );
+  });
+  let user_43 = users.map(function (item) {
+    return (
+      <tr key={item.id}>
+        <td> {item.id} </td>
+        <td> {item.name} </td>
+        <td> {item.surn} </td>
+        <td> {item.age} </td>
+      </tr>
+    );
+  });
   return (
     <>
-      {result}
+      {/* Задание 37 */}
+      <ul>{arr}</ul>
       <br />
-      {getDigitsSum(12345)}
+
+      {/* Задание 38 */}
+      <ul>{arr_38}</ul>
       <br />
-      <div>
-        <button onClick={show1}>act1</button>
-        <br />
-        <button on onClick={show2}>
-          act2
-        </button>
-        <br />
-        <br />
-        <button onClick={() => topalert(1)}>act1</button>
-        <br />
-        <button onClick={() => topalert(2)}>act2</button>
-        <br />
-        <button onClick={() => topalert(3)}>act3</button>
-        <br />
-        <br />
-        <button onClick={func}>act</button>
-        <br />
-        <button onClick={func2}>act</button>Э
-		<br />
-		<button onClick={event => func('первый', event, 'третий')}>act</button>
-      </div>
+
+      {/* Задание 39 */}
+      <ul>{res}</ul>
+      <br />
+
+      {/* Задание 40 */}
+      <ul>{res_40}</ul>
+      <br />
+
+      {/* Задание 41 */}
+      <ul>{user}</ul>
+      <br />
+
+      {/* Задание 42 */}
+      <ul>{user_42}</ul>
+      <br />
+
+      {/* Задание 43 */}
+      <br />
+      <table>
+        <thead>
+          <tr>
+            <tb> id </tb>
+            <tb> name </tb>
+            <tb> surname </tb>
+            <tb> age </tb>
+          </tr>
+        </thead>
+        <tbody>{user_43}</tbody>
+      </table>
     </>
   );
 }
