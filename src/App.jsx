@@ -3,15 +3,25 @@ import { nanoid } from "nanoid";
 import uuid from "react-uuid";
 
 // Создаём массив объектов с уникальными ID
-const items = [{ id: 1, text: 'Привет' }, { id: 2, text: 'Мир' }];
 
-function MyList() {
+function App() {
+  function id() {
+    return nanoid();
+  }
+
+  const prods = [
+    { id: id(), name: "product1", cost: 100 },
+    { id: id(), name: "product2", cost: 200 },
+    { id: id(), name: "product3", cost: 300 },
+  ];
   return (
-    <ul>
-      {items.map(item => (
-        <li key={item.id}>{item.text}</li>
-      ))}
-    </ul>
+    <>
+      <p>
+        {prods.id}   
+        {prods.name}
+        {prods.cost}
+      </p>
+    </>
   );
 }
 
