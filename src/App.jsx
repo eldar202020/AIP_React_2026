@@ -1,32 +1,31 @@
 import React from "react";
 import { nanoid } from "nanoid";
-import uuid from "react-uuid";
 
-// Создаём массив объектов с уникальными ID
 
 function App() {
-  function id() {
-    return nanoid();
-  }
-
-  const item = [
-    { id: id(), name: "product1", cost: 100 },
-    { id: id(), name: "product2", cost: 200 },
-    { id: id(), name: "product3", cost: 300 },
-  ];
-  let prod = item.map(function (item) {
+    const [user, setUser] = useState({
+        firstName: 'Иван',
+        lastName: 'Петров',
+        age: 25
+    });
+    
+    const updateName = () => {
+        setUser({ ...user, firstName: 'Алексей' });
+    };
+    
+    const updateAge = () => {
+        setUser({ ...user, age: user.age + 1 });
+    };
+    
     return (
-      <li key={item.id}>
-        {item.id} {item.name} {item.cost} 
-      </li>)})
-  
-  return (
-    <>
-      <p>
-       {prod}
-      </p>
-    </>
-  );
+        <div>
+            <p>Имя: {user.firstName}</p>
+            <p>Фамилия: {user.lastName}</p>
+            <p>Возраст: {user.age}</p>
+            <button onClick={updateName}>Изменить имя</button>
+            <button onClick={updateAge}>Увеличить возраст</button>
+        </div>
+    );
 }
 
 export default App;
