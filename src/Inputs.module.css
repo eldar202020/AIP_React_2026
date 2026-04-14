@@ -1,0 +1,32 @@
+.commonInput {
+    composes: shadowEffect from "./App.module.css";
+    font-size: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    width: 250px;
+    outline: none;
+    transition: transform 0.2s, box-shadow 0.3s ease;
+}
+
+.commonInput:focus {
+    transform: scale(1.02);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+}
+
+.inputRed {
+    composes: commonInput;
+    border: 2px solid #e74c3c;
+    margin-bottom: 10px;
+}
+
+.inputGreen {
+    composes: commonInput;
+    border: 2px solid #2ecc71;
+    margin-bottom: 10px;
+}
+
+.inputBlue {
+    composes: commonInput;
+    border: 2px solid #3498db;
+    margin-bottom: 10px;
+}

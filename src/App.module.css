@@ -1,0 +1,31 @@
+.shadowEffect {
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.appContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 400px;
+    border: 2px solid #333;
+    padding: 20px;
+    margin: 50px auto;
+    border-radius: 12px;
+    background-color: #f9f9f9;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.mainTitle {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.inputsWrapper {
+    width: 100%;
+    background-color: #fff;
+    padding: 15px;
+    border: 1px dashed #7f8c8d;
+    border-radius: 8px;
+}
